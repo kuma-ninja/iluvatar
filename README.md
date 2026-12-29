@@ -23,11 +23,6 @@ emotion, and outputs a noise configuration that a game engine can use to shape a
   Which mappings feel right to players is an open research question.</sub>
 </p>
 
-<p align="center">
-  <img src="assets/mesh.gif" alt="A wireframe mesh from the Iluvatar experiments" width="400"><br>
-  <sub>A favourite mesh from the Iluvatar experiments.</sub>
-</p>
-
 ## How it works
 
 <p align="center">
