@@ -18,7 +18,7 @@ Give it an artist and a song name: it fetches the audio, extracts musical featur
 emotion, and outputs a noise configuration that a game engine can use to shape a map in real time.
 
 <p align="center">
-  <img src="assets/hero.gif" alt="Terrain changing with the emotion of the music: ice peaks, plains and beaches, volcanic ridges, misty hills" width="720"><br>
+  <img src="assets/emotion-worlds.gif" alt="Terrain changing with the emotion of the music: ice peaks, plains and beaches, volcanic ridges, misty hills" width="720"><br>
   <sub>Illustrative hypothesis, not a result: how the emotion of a song could shape the world it generates.
   Which mappings feel right to players is an open research question.</sub>
 </p>
