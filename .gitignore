@@ -168,3 +168,6 @@ noise_meshes.json
 mlruns/*
 ca/*
 model/sentiment_model_*
+
+# local configuration with secrets
+config.env
