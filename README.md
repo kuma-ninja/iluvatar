@@ -100,9 +100,10 @@ An example of the generated configuration (values depend on the song):
 | Instrumental model | About 200 manually labelled songs (six emotion labels) combined with [GTZAN](https://www.kaggle.com/datasets/carlthome/gtzan-genre-collection) (1000 clips, 10 genres) | First version: one neural network on 155 audio features. A genre-classification experiment reached 71.5% accuracy. |
 | Lyrics model | [Song information and lyrics](https://www.kaggle.com/datasets/suraj520/music-dataset-song-information-and-lyrics) (660 songs) plus lyrics collected from [Genius](https://genius.com/) | First version in an NLP notebook |
 | Noise converter | Audio features to noise type, frequency, fractal type and octaves (Perlin-style, Godot format) | Working. A v2 with 167 input features is in design. |
-| Transform model | Open-source Risk of Rain 2 maps, converted from Unity to Godot with [unitypackage_godot and unidot importer](https://gamefromscratch.com/move-from-unity-to-godot-engine-in-seconds/) | Exploring. The first extraction script reached 26% accuracy and produced broken meshes. |
+| Transform model | Geometry extracted locally from a personal copy of Risk of Rain 2 (Unity to Godot with [unitypackage_godot and unidot importer](https://gamefromscratch.com/move-from-unity-to-godot-engine-in-seconds/)) | Exploring. The first extraction script reached 26% accuracy and produced broken meshes. |
 
 The target of the transform model is a JSON mesh with N points in three dimensions, where each point depends on the previous one.
+Hopoo Games / Gearbox Publishing, *Risk of Rain 2*, is used strictly as local geometric reference data for terrain topology experiments. No game assets are distributed in this repository.
 Experiments are tracked with MLflow. The notebooks for feature extraction, music download and the lyrics model are being prepared for a `notebooks/` folder.
 
 ### References
