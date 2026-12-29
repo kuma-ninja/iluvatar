@@ -18,9 +18,7 @@ Give it an artist and a song name: it fetches the audio, extracts musical featur
 emotion, and outputs a noise configuration that a game engine can use to shape a map in real time.
 
 <p align="center">
-  <img src="assets/emotion-worlds.gif" alt="Terrain changing with the emotion of the music: ice peaks, plains and beaches, volcanic ridges, misty hills" width="720"><br>
-  <sub>Illustrative hypothesis, not a result: how the emotion of a song could shape the world it generates.
-  Which mappings feel right to players is an open research question.</sub>
+  <img src="assets/emotion-worlds.gif" alt="Terrain changing with the emotion of the music: ice peaks, plains and beaches, volcanic ridges, misty hills" width="720">
 </p>
 
 ## How it works
@@ -99,11 +97,19 @@ An example of the generated configuration (values depend on the song):
 
 | Track | Data | Status |
 | :---- | :--- | :----- |
-| Instrumental model | Manually labelled songs (about 200, six emotion labels) combined with [GTZAN](https://www.kaggle.com/datasets/carlthome/gtzan-genre-collection) (1000 songs, 10 genres) | A genre-classification experiment reached 71.5% accuracy. The emotion model is a one-network first version on the 155 audio features. |
-| Lyrics model | [Song information and lyrics](https://www.kaggle.com/datasets/suraj520/music-dataset-song-information-and-lyrics) (660 songs) plus lyrics collected from Genius | NLP notebook in progress |
-| Transform model | Game-map meshes extracted from game assets and converted to Godot format | Exploring. First extraction scripts produced broken meshes. |
+| Instrumental model | About 200 manually labelled songs (six emotion labels) combined with [GTZAN](https://www.kaggle.com/datasets/carlthome/gtzan-genre-collection) (1000 clips, 10 genres) | First version: one neural network on 155 audio features. A genre-classification experiment reached 71.5% accuracy. |
+| Lyrics model | [Song information and lyrics](https://www.kaggle.com/datasets/suraj520/music-dataset-song-information-and-lyrics) (660 songs) plus lyrics collected from [Genius](https://genius.com/) | First version in an NLP notebook |
+| Noise converter | Audio features to noise type, frequency, fractal type and octaves (Perlin-style, Godot format) | Working. A v2 with 167 input features is in design. |
+| Transform model | Open-source Risk of Rain 2 maps, converted from Unity to Godot with [unitypackage_godot and unidot importer](https://gamefromscratch.com/move-from-unity-to-godot-engine-in-seconds/) | Exploring. The first extraction script reached 26% accuracy and produced broken meshes. |
 
 The target of the transform model is a JSON mesh with N points in three dimensions, where each point depends on the previous one.
+Experiments are tracked with MLflow. The notebooks for feature extraction, music download and the lyrics model are being prepared for a `notebooks/` folder.
+
+### References
+
+- Tzanetakis and Cook, *Musical genre classification of audio signals* (GTZAN).
+- Sebastian Lague, [Godot Marching Cubes](https://github.com/SebLague/Godot-Marching-Cubes).
+- Sudhakaran et al., *Growing 3D Artefacts and Functional Machines with Neural Cellular Automata* ([Minecraft Morphogenesis](https://www.youtube.com/watch?v=-EzztzKoPeo)).
 
 ## API
 
@@ -126,10 +132,10 @@ uvicorn app:app --port 8080
 
 ## Roadmap
 
-Three models are planned. Boxes mark what already exists in this repository.
+Three models are planned. Boxes mark what has a first version.
 
-- [x] **Instrumental classifier**: melody, harmony and rhythm to an emotion (first version)
-- [ ] **Lyrics classifier**: lyrics and comments to the main emotion of the song
+- [x] **Instrumental classifier**: melody, harmony and rhythm to an emotion
+- [x] **Lyrics classifier**: lyrics and comments to the main emotion of the song (first version, notebook)
 - [ ] **Transform model** (regression): music properties and the previous models' outputs to a game-matrix JSON
 
 They are delivered in four stages:
@@ -138,6 +144,8 @@ They are delivered in four stages:
    - [x] Noise parameters generated from a song
    - [x] REST API and Elasticsearch storage
 2. **Validating and feedback.** GitHub and observability: 4 datasets, 2 models and noises.
+   - [x] Open repository, PyPI package and Docker Compose
+   - [ ] Notebooks and trained weights published in the repository
 3. **Iteration and continuous improvement.** Container and retrain: delivery integrations and marching cubes.
 4. **Scaling and sustainment.** Completion, sharing and restart.
 
