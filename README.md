@@ -18,8 +18,14 @@ Give it an artist and a song name: it fetches the audio, extracts musical featur
 emotion, and outputs a noise configuration that a game engine can use to shape a map in real time.
 
 <p align="center">
-  <img src="assets/terrain.gif" alt="Procedural terrain changing with noise frequency and octaves" width="420"><br>
-  <sub>Illustrative preview: how the two noise parameters Iluvatar outputs (frequency and octaves) change a generated terrain.</sub>
+  <img src="assets/hero.gif" alt="Terrain changing with the emotion of the music: ice peaks, plains and beaches, volcanic ridges, misty hills" width="720"><br>
+  <sub>Illustrative hypothesis, not a result: how the emotion of a song could shape the world it generates.
+  Which mappings feel right to players is an open research question.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/mesh.gif" alt="A wireframe mesh from the Iluvatar experiments" width="400"><br>
+  <sub>A favourite mesh from the Iluvatar experiments.</sub>
 </p>
 
 ## How it works
@@ -93,6 +99,16 @@ An example of the generated configuration (values depend on the song):
     }
 }
 ```
+
+## Data and experiments so far
+
+| Track | Data | Status |
+| :---- | :--- | :----- |
+| Instrumental model | Manually labelled songs (about 200, six emotion labels) combined with [GTZAN](https://www.kaggle.com/datasets/carlthome/gtzan-genre-collection) (1000 songs, 10 genres) | A genre-classification experiment reached 71.5% accuracy. The emotion model is a one-network first version on the 155 audio features. |
+| Lyrics model | [Song information and lyrics](https://www.kaggle.com/datasets/suraj520/music-dataset-song-information-and-lyrics) (660 songs) plus lyrics collected from Genius | NLP notebook in progress |
+| Transform model | Game-map meshes extracted from game assets and converted to Godot format | Exploring. First extraction scripts produced broken meshes. |
+
+The target of the transform model is a JSON mesh with N points in three dimensions, where each point depends on the previous one.
 
 ## API
 
